@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassSignal — les annonces de classe, en calendrier fiable</title>
+<meta name="description" content="Colle les annonces WhatsApp de ta classe : ClassSignal en sort les événements avec leur phrase source, le code vérifie, tu confirmes en un tap.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true">◉</div>
+  <div>
+    <h1>ClassSignal</h1>
+    <p class="tagline">L'IA propose, le code vérifie, l'étudiant confirme.</p>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>1. Colle les annonces de la classe</h2>
+    <p class="hint">Copie un bloc de messages du groupe WhatsApp et colle-le ici.
+      Aucun événement n'est créé en silence : chaque carte montre sa phrase source.</p>
+    <textarea id="input" rows="8" placeholder="[12/18, 19:42] Délégué: contrôle d'algèbre lundi prochain…"></textarea>
+    <div class="row">
+      <button id="analyze-btn" class="btn btn-primary">Analyser</button>
+      <button id="demo-btn" class="btn btn-ghost">Charger la démo</button>
+    </div>
+    <p id="result-msg" class="hint" role="status"></p>
+  </section>
+
+  <section class="panel" id="pending-section" hidden>
+    <h2>2. À confirmer (<span id="pending-count">0</span>)</h2>
+    <div id="cards"></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Ton calendrier confirmé</h2>
+    <div id="calendar"></div>
+    <button id="ics-btn" class="btn btn-primary" disabled>Télécharger l'export .ics</button>
+  </section>
+</main>
+
+<footer>Aucun événement n'existe sans sa source. C'est ça, un calendrier fiable.</footer>
+<script src="app.js"></script>
+</body>
+</html>
