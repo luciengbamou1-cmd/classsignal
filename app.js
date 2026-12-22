@@ -134,9 +134,12 @@ function extractEvents(text) {
     if (/correction/i.test(t)) {
       const m = t.match(/(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\s+(\d{1,2})[^\d]+pas\s+(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\s+(\d{1,2})/i);
       const { subject } = guessTitleAndSubject(t);
-      const target = candidates.find(c =>
-        (subject && c.subject && c.subject.toLowerCase() === subject.toLowerCase()) ||
-        /contrôle/i.test(c.title) && /contrôle/i.test(t));
+      // Rattachement strict : même matière si la correction en nomme une,
+      // sinon seulement un contrôle si le message parle d'un contrôle.
+      const target = subject
+        ? candidates.find(c => c.subject && c.subject.toLowerCase() === subject.toLowerCase())
+        : candidates.find(c => /contrôle/i.test(c.title) && /contrôle/i.test(t));
+      if (m && !target) continue; // correction sans annonce d'origine : aucun événement inventé
       if (m && target) {
         const oldDate = target.date;
         const resolved = resolveDate(`${m[1]} ${m[2]}`, msg.date);
