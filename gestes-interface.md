@@ -11,7 +11,7 @@
 | Méthode | Lecture de `index.html` et `app.js`, recoupée avec `rapport-mobile.md` et `textes-interface.md` |
 | Règle | Inventaire uniquement : aucun fichier de code n'est modifié |
 
-> La PR #14 n'est pas encore fusionnée. Elle contient un correctif pour le bouton « Corriger » (BUG-02) ; elle est signalée comme évolution à venir, pas comme l'état actuel.
+> La PR #14 n'est pas encore fusionnée. Elle contient un correctif pour le bouton « Corriger » (BUG-02) et le repli des URL longues (#18) ; elle est signalée comme évolution à venir, pas comme l'état actuel.
 
 ---
 
@@ -105,7 +105,7 @@ Le contenu du calendrier confirmé (jours, heures, titres, lieux) est affiché m
 - **Analyser** remplace les candidats en attente sans demander confirmation ; un texte modifié ou une carte en attente est perdu si on relance l'analyse.
 - **Rejeter** n'offre ni confirmation ni annulation.
 - **Confirmer** ne bloque pas un doublon ou un conflit : les avertissements restent informatifs.
-- La PR #14, non fusionnée, ajoute un point d'entrée IA optionnel et le correctif de BUG-02 ; cet inventaire décrit uniquement `main`.
+- La PR #14, non fusionnée, ajoute un point d'entrée IA optionnel, le correctif de BUG-02 et le repli des URL longues (#18) ; cet inventaire décrit uniquement `main`.
 
 ---
 
