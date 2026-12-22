@@ -108,9 +108,61 @@ test("every extracted event keeps a non-empty source sentence copied from the in
 
 test("buildICS keeps the exact source sentence in the event description", () => {
   const [ev] = extractEvents("[12/18, 19:45] Sara: on rend le TP d'algo vendredi 23h59 sur la plateforme");
-  const ics = buildICS([ev]);
+  const ics = buildICS([ev]).replace(/\r\n[ \t]/g, ""); // dépliage RFC 5545 (lignes pliées à 75 octets)
   assert.ok(
     ics.includes("DESCRIPTION:Source WhatsApp (Sara) : « on rend le TP d'algo vendredi 23h59 sur la plateforme »"),
     ics
   );
+});
+
+/* ---------- Sécurité : texte collé jamais interprété comme HTML (issue #4) ---------- */
+
+const { escHtml, renderPendingCards, renderCalendar } = require("../app.js");
+
+const PAYLOAD = `<img src=x onerror="alert(1)"><script>alert(2)</script>`;
+const hostile = (over = {}) => ({
+  id: "h1", title: "Contrôle d'algèbre", date: "2026-12-21", time: "10:00", place: null,
+  subject: null, type: "event", confidence: "high", resolution: "lundi 21 → 2026-12-21",
+  author: "Délégué", source_sentence: PAYLOAD, ...over,
+});
+
+test("escHtml neutralises the five HTML-significant characters", () => {
+  assert.equal(escHtml(`<a href="x">&'</a>`), "&lt;a href=&quot;x&quot;&gt;&amp;&#39;&lt;/a&gt;");
+});
+
+test("a pasted message containing HTML is shown as text in pending cards", () => {
+  const html = renderPendingCards([hostile()], [], TODAY);
+  assert.ok(!html.includes("<img"), html);
+  assert.ok(!html.includes("<script"), html);
+  assert.ok(html.includes("&lt;img src=x onerror=&quot;alert(1)&quot;&gt;"), html);
+});
+
+test("hostile author and title are escaped in pending cards", () => {
+  const html = renderPendingCards([hostile({ author: PAYLOAD, title: PAYLOAD })], [], TODAY);
+  assert.ok(!html.includes("<img") && !html.includes("<script"), html);
+});
+
+test("an edited date or time cannot break out of its input attribute", () => {
+  const html = renderPendingCards([hostile({ date: `2026-12-21" onfocus="alert(3)`, time: `10:00" autofocus="` })], [], TODAY);
+  assert.ok(!html.includes('" onfocus="'), html);
+  assert.ok(!html.includes('" autofocus="'), html);
+});
+
+test("the card id cannot break out of data-id", () => {
+  const html = renderPendingCards([hostile({ id: `x" onclick="alert(4)` })], [], TODAY);
+  assert.ok(!html.includes('" onclick="'), html);
+});
+
+test("a pasted message containing HTML is shown as text in the calendar", () => {
+  const html = renderCalendar([hostile({ title: PAYLOAD, place: PAYLOAD })]);
+  assert.ok(!html.includes("<img") && !html.includes("<script"), html);
+  assert.ok(html.includes("&lt;img"), html);
+});
+
+test("buildICS strips carriage returns so a message cannot inject ICS properties", () => {
+  const ev = hostile({ source_sentence: "ok\r\nBEGIN:VEVENT\r\nSUMMARY:pwned", author: "A" });
+  const ics = buildICS([ev]);
+  assert.equal(ics.split("\r\n").filter(l => l === "BEGIN:VEVENT").length, 1, ics);
+  assert.equal(ics.split("\r\n").filter(l => l.startsWith("SUMMARY:pwned")).length, 0, ics);
+  assert.ok(!ics.includes("\rBEGIN:VEVENT") && !/\r(?!\n)/.test(ics), ics);
 });

@@ -1,1 +1,1 @@
-{"private":true,"scripts":{"test":"node --test test/app.test.js"}}
+{"private":true,"scripts":{"test":"node --test test/*.test.js"}}
