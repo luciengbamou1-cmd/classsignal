@@ -3,7 +3,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { DEMO_MESSAGES, extractEvents, verifyEvent, buildICS, resolveDate } = require("../app.js");
 
-// Dates de référence fixes : vendredi 18 décembre 2026 (message), lundi 22 décembre 2026 (aujourd'hui).
+// Dates de référence fixes : vendredi 18 décembre 2026 (message), mardi 22 décembre 2026 (aujourd'hui).
 const FRIDAY_MSG = new Date(2026, 11, 18, 19, 42);
 const TODAY = new Date(2026, 11, 22);
 

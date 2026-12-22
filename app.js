@@ -4,12 +4,12 @@
    extractEvents() est isolée : ce soir parseur local déterministe,
    demain remplaçable par un appel IA rendant le même schéma JSON. */
 
-const DEMO_MESSAGES = `[12/18, 19:42] Délégué: Bonsoir à tous, contrôle d'algèbre lundi prochain pendant le cours, révisez les chapitres 2 et 3
-[12/18, 19:45] Sara: on rend le TP d'algo vendredi 23h59 sur la plateforme, pas d'excuses cette fois
-[12/19, 08:10] Délégué: Évaluation d'anglais le jeudi 7 janvier, 40 minutes, tout ce qu'on a vu depuis le début
-[12/19, 08:12] Mamadou: le cours de physique de demain est annulé, le prof est en déplacement
-[12/19, 09:03] Délégué: Correction : le contrôle d'algèbre c'est lundi 21, pas lundi 28. Désolé pour la confusion
-[12/19, 21:30] Sara: réunion du club robotique samedi 10h dans la salle B12, apportez vos cartes étudiantes`;
+const DEMO_MESSAGES = `[12/22, 19:42] Délégué: Bonsoir à tous, contrôle d'algèbre lundi prochain à 10h pendant le cours, révisez les chapitres 2 et 3
+[12/22, 19:45] Sara: on rend le TP d'algo vendredi 23h59 sur la plateforme, pas d'excuses cette fois
+[12/23, 08:10] Délégué: Évaluation d'anglais le jeudi 7 janvier, 40 minutes, tout ce qu'on a vu depuis le début
+[12/23, 08:12] Mamadou: le cours de physique de demain est annulé, le prof est en déplacement
+[12/23, 09:03] Délégué: Correction : le contrôle d'algèbre c'est lundi 28, pas lundi 4. Désolé pour la confusion
+[12/24, 21:30] Mamadou: cours de maths lundi 28 à 10h en salle A2, on reprend le chapitre 4`;
 
 const WEEKDAYS = { dimanche:0, lundi:1, mardi:2, mercredi:3, jeudi:4, vendredi:5, samedi:6 };
 const MONTHS = { janvier:0, février:1, fevrier:1, mars:2, avril:3, mai:4, juin:5,
