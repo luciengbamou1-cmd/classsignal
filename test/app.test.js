@@ -166,3 +166,22 @@ test("buildICS strips carriage returns so a message cannot inject ICS properties
   assert.equal(ics.split("\r\n").filter(l => l.startsWith("SUMMARY:pwned")).length, 0, ics);
   assert.ok(!ics.includes("\rBEGIN:VEVENT") && !/\r(?!\n)/.test(ics), ics);
 });
+
+/* ---------- Bouton « Corriger » : le formulaire reste ouvert après render() (PR #14) ---------- */
+
+test("the edit form stays open when the card is re-rendered with its id as editingId", () => {
+  const html = renderPendingCards([hostile({ id: "e1" })], [], TODAY, "e1");
+  assert.ok(html.includes('<div class="edit">'), html);
+  assert.ok(!html.includes('<div class="edit" hidden>'), html);
+});
+
+test("only the card being corrected shows its edit form", () => {
+  const html = renderPendingCards([hostile({ id: "a" }), hostile({ id: "b" })], [], TODAY, "b");
+  assert.equal((html.match(/<div class="edit" hidden>/g) || []).length, 1, html);
+  assert.equal((html.match(/<div class="edit">/g) || []).length, 1, html);
+});
+
+test("the edit form is hidden by default (no editingId)", () => {
+  const html = renderPendingCards([hostile({ id: "a" })], [], TODAY);
+  assert.ok(html.includes('<div class="edit" hidden>'), html);
+});

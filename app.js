@@ -274,7 +274,9 @@ function verifyEvent(ev, confirmed, pending, today = new Date()) {
 const escHtml = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
-function renderPendingCards(pending, confirmed, today = new Date()) {
+// editingId : id de la carte dont le formulaire « Corriger » est ouvert. Il doit
+// survivre à render(), sinon le formulaire se referme aussitôt (bug PR #14).
+function renderPendingCards(pending, confirmed, today = new Date(), editingId = null) {
   return pending.map(ev => {
     const flags = verifyEvent(ev, confirmed, pending, today);
     return `<article class="card" data-id="${escHtml(ev.id)}">
@@ -293,7 +295,7 @@ function renderPendingCards(pending, confirmed, today = new Date()) {
       ${flags.map(f => `<p class="flag flag-${escHtml(f.kind)}">⚠ ${escHtml(f.label)}</p>`).join("")}
       <blockquote>« ${escHtml(ev.source_sentence)} »<cite>— ${escHtml(ev.author)}</cite></blockquote>
       ${ev.correction ? `<blockquote class="correction-src">« ${escHtml(ev.correction.source_sentence)} »<cite>— ${escHtml(ev.correction.author)}</cite></blockquote>` : ""}
-      <div class="edit" hidden>
+      <div class="edit"${ev.id === editingId ? "" : " hidden"}>
         <label>Titre <input name="title" value="${escHtml(ev.title)}"></label>
         <label>Date <input name="date" type="date" value="${escHtml(ev.date)}"></label>
         <label>Heure <input name="time" type="time" value="${escHtml(ev.time || "")}"></label>
@@ -388,11 +390,12 @@ function buildICS(events) {
 if (typeof document !== "undefined") {
   const $ = s => document.querySelector(s);
   let pending = [], confirmed = [];
+  let editingId = null; // carte dont le formulaire « Corriger » est ouvert
 
   function render() {
     $("#pending-section").hidden = pending.length === 0;
     $("#pending-count").textContent = pending.length;
-    $("#cards").innerHTML = renderPendingCards(pending, confirmed);
+    $("#cards").innerHTML = renderPendingCards(pending, confirmed, new Date(), editingId);
     $("#calendar").innerHTML = renderCalendar(confirmed);
     $("#ics-btn").disabled = confirmed.length === 0;
   }
@@ -421,14 +424,15 @@ if (typeof document !== "undefined") {
       const btn = e.target.closest("button[data-action]"); if (!btn) return;
       const card = btn.closest(".card");
       const ev = pending.find(p => p.id === card.dataset.id); if (!ev) return;
-      if (btn.dataset.action === "confirm") { confirmed.push(ev); pending = pending.filter(p => p !== ev); }
-      if (btn.dataset.action === "reject") pending = pending.filter(p => p !== ev);
-      if (btn.dataset.action === "edit") card.querySelector(".edit").hidden = false;
+      if (btn.dataset.action === "confirm") { confirmed.push(ev); pending = pending.filter(p => p !== ev); editingId = null; }
+      if (btn.dataset.action === "reject") { pending = pending.filter(p => p !== ev); editingId = null; }
+      if (btn.dataset.action === "edit") editingId = ev.id;
       if (btn.dataset.action === "save") {
         ev.title = card.querySelector("[name=title]").value.trim() || ev.title;
         ev.date = card.querySelector("[name=date]").value || ev.date;
         ev.time = card.querySelector("[name=time]").value || null;
         ev.resolution = "corrigé manuellement par l'étudiant";
+        editingId = null;
       }
       render();
     });
