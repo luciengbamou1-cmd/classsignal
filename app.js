@@ -308,5 +308,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { DEMO_MESSAGES, parseMessages, extractEvents, verifyEvent, buildICS, fmtDate };
+  module.exports = { DEMO_MESSAGES, parseMessages, extractEvents, verifyEvent, buildICS, fmtDate, resolveDate };
 }
