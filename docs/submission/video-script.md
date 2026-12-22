@@ -8,7 +8,7 @@ Tourner sur la démo publique en navigation privée, en 1280×720 (et un plan ra
 | 0–8 s | Titre ClassSignal, slogan | « Les dates de classe sont annoncées dans un groupe WhatsApp, et on les rate. » |
 | 8–18 s | Coller un bloc de messages (ou « Charger la démo ») → « Analyser » | « On colle les messages. ClassSignal en sort des événements candidats. » |
 | 18–30 s | Zoom sur une carte : date résolue, phrase source mot pour mot | « Chaque événement garde sa phrase source. L'IA propose, le code vérifie. » |
-| 30–40 s | Carte « Contrôle d'algèbre » : correction « lundi 21, pas lundi 28 » | « Une correction dans le groupe remplace la date, les deux sources restent visibles. » |
+| 30–40 s | Carte « Contrôle d'algèbre » : correction « lundi 28, pas lundi 4 » | « Une correction dans le groupe remplace la date, les deux sources restent visibles. » |
 | 40–48 s | Carte « Cours de maths » : flag « Conflit — même créneau » (lundi 28, 10h, comme le contrôle d'algèbre) | « Deux événements au même créneau : le code le signale avant de confirmer. » |
 | 48–54 s | Clic « Confirmer » → calendrier par jour | « Rien n'est créé sans confirmation. » |
 | 54–60 s | « Télécharger l'export .ics » → fichier ouvert dans l'agenda | « Fuseau Conakry, rappel à 6h pour les cours du matin. Un calendrier fiable. » |

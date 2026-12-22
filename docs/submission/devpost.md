@@ -20,7 +20,7 @@ Dans une classe, les dates importantes (contrôles, TP à rendre, cours annulés
 
 1. **Extraction** : l'étudiant colle un bloc de messages. `extractEvents()` produit des candidats au schéma `{title, date, time, place, subject, source_sentence, confidence}`. Un chemin d'extraction IA est branché sur le même schéma : il est utilisé si un endpoint est configuré, et l'app repasse sur le parseur local en cas d'erreur, de délai ou de réponse invalide. [À confirmer : endpoint IA réellement déployé pour la démo, ou démo en parseur local seul.]
 2. **Vérification par le code** (pas par l'IA) : date passée, doublon probable, conflit de créneau, heure manquante, date relative ambiguë (« lundi prochain »).
-3. **Corrections** : « lundi 21, pas lundi 28 » remplace la date de l'événement déjà détecté, et les deux phrases sources sont conservées.
+3. **Corrections** : « lundi 28, pas lundi 4 » remplace la date de l'événement déjà détecté, et les deux phrases sources sont conservées.
 4. **Confirmation** : chaque carte montre la phrase source mot pour mot. Rien n'est créé en silence.
 5. **Export** : fichier `.ics` au fuseau Africa/Conakry, rappel à 06h pour les événements du matin, phrase source dans la description de l'événement.
 
@@ -37,7 +37,7 @@ Données de démo 100 % fictives (6 messages). Aucune donnée réelle d'étudian
 
 ## Technologie
 - HTML, CSS et JavaScript sans build ni dépendance, pour une démo ouvrable dans un navigateur.
-- Tests avec `node:test` (49 tests), lancés par `npm test`.
+- Tests avec `node:test` (54 tests), lancés par `npm test`.
 - Export `.ics` conforme RFC 5545 (VTIMEZONE, lignes pliées à 75 octets).
 
 ## Limites connues
