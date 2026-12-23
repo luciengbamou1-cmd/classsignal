@@ -6,6 +6,15 @@ n'existe sans sa phrase source.
 
 Projet ForgeHacks (track Éducation), 20–27 décembre 2026.
 
+## Démo en ligne
+
+Déployée manuellement sur GitHub Pages :
+
+- Application : https://sudomarc.github.io/classsignal/
+- Démo chargée automatiquement : https://sudomarc.github.io/classsignal/index.html?demo=1
+
+La procédure de déploiement et de vérification est dans `docs/deploiement.md`.
+
 ## Lancer
 
 Aucun build. Ouvrir `index.html` dans un navigateur, ou servir le dossier :

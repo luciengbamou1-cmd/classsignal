@@ -84,6 +84,24 @@ Vue de la carte « À confirmer » à 390×844 (titre et phrase source coupés �
 
 ![BUG-01 — URL non repliée dans la carte](captures-mobile/bug-01-debordement-url-390.png)
 
+### Correctif vérifié — issue #18
+
+Le correctif de débordement (`styles.css`, fusionné dans `main` avec la PR #14) a été vérifié sur la démo publique avec la même annonce à URL longue, aux largeurs 320, 390 et 412 px :
+
+| Viewport | `scrollWidth` | `clientWidth` | Débordement horizontal |
+|---|---|---|---|
+| 320 px | 320 px | 320 px | aucun |
+| 390 px | 390 px | 390 px | aucun |
+| 412 px | 412 px | 412 px | aucun |
+
+Captures après correctif :
+
+![BUG-01 corrigé à 320 px](captures-mobile/bug-01-corrige-320.png)
+
+![BUG-01 corrigé à 390 px](captures-mobile/bug-01-corrige-390.png)
+
+![BUG-01 corrigé à 412 px](captures-mobile/bug-01-corrige-412.png)
+
 ---
 
 ## BUG-02 — Le bouton « Corriger » n'ouvre pas le formulaire d'édition

@@ -10,7 +10,7 @@
 
 **URL avec chargement automatique de la démo** : https://sudomarc.github.io/classsignal/index.html?demo=1
 
-> Le site n'est pas encore en ligne : l'activation de GitHub Pages demande les droits d'administration du dépôt. Les étapes ci-dessous sont à faire par le responsable.
+> **État au 23 décembre 2026** : GitHub Pages est activé, le déploiement manuel a réussi et le site est en ligne aux URLs ci-dessus. Une capture mobile de la démo publique est disponible dans `captures-mobile/demo-publique-mobile-390.png`.
 
 ## Prérequis
 
@@ -42,20 +42,20 @@ Les tests, la documentation, les captures mobiles et les fichiers de travail ne 
 
 ## Vérification après déploiement
 
-- [ ] La page d'accueil se charge sans erreur dans une navigation privée.
-- [ ] Le logo et la mise en page sont visibles.
-- [ ] « Charger la démo » affiche les cartes et les phrases source.
-- [ ] `?demo=1` lance l'analyse automatiquement.
-- [ ] Le rendu est correct à 390 px de large (mobile).
+- [x] La page d'accueil se charge sans erreur dans une navigation privée.
+- [x] Le logo et la mise en page sont visibles.
+- [x] « Charger la démo » affiche les cartes et les phrases source.
+- [x] `?demo=1` lance l'analyse automatiquement (5 cartes affichées).
+- [x] Le rendu est correct à 390 px de large (mobile, aucun débordement horizontal).
 - [ ] Le mode sombre du navigateur reste lisible.
 - [ ] Le bouton d'export `.ics` fonctionne.
-- [ ] Une capture mobile est ajoutée à la preuve de fin.
+- [x] Une capture mobile est ajoutée à la preuve de fin (`captures-mobile/demo-publique-mobile-390.png`).
 
 ## Après vérification
 
-- [ ] Ajouter le lien de démo dans `README.md`.
+- [x] Ajouter le lien de démo dans `README.md`.
 - [ ] Ajouter le lien de démo et la vidéo dans la page Devpost (issue #6).
-- [ ] Coller l'URL et la capture mobile dans l'issue #5, puis la fermer.
+- [x] Coller l'URL et la capture mobile dans l'issue #5, puis la fermer.
 
 ## Alternative — Cloudflare Pages
 
