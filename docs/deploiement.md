@@ -10,7 +10,7 @@
 
 **URL avec chargement automatique de la démo** : https://sudomarc.github.io/classsignal/index.html?demo=1
 
-> Le site n'est pas encore en ligne : l'activation de GitHub Pages demande les droits d'administration du dépôt. Les étapes ci-dessous sont à faire par le responsable.
+> Le site est en ligne depuis le 22 décembre 2026 (GitHub Pages, mode workflow). Chaque nouvelle version doit être publiée par un responsable via le workflow manuel après fusion sur `main`.
 
 ## Prérequis
 
@@ -36,24 +36,27 @@ Le workflow ne déploie que les fichiers utiles au site :
 - `index.html`
 - `styles.css`
 - `app.js`
-- `assets/` (logo et captures)
+- `manifest.webmanifest`
+- `sw.js`
+- `assets/` (logo, icônes PWA et captures)
 
 Les tests, la documentation, les captures mobiles et les fichiers de travail ne sont pas publiés.
 
 ## Vérification après déploiement
 
-- [ ] La page d'accueil se charge sans erreur dans une navigation privée.
-- [ ] Le logo et la mise en page sont visibles.
-- [ ] « Charger la démo » affiche les cartes et les phrases source.
-- [ ] `?demo=1` lance l'analyse automatiquement.
-- [ ] Le rendu est correct à 390 px de large (mobile).
-- [ ] Le mode sombre du navigateur reste lisible.
-- [ ] Le bouton d'export `.ics` fonctionne.
-- [ ] Une capture mobile est ajoutée à la preuve de fin.
+- [x] La page d'accueil se charge sans erreur dans une navigation privée.
+- [x] Le logo et la mise en page sont visibles.
+- [x] « Load demo » affiche les cartes et les phrases source.
+- [x] `?demo=1` lance l'analyse automatiquement (5 cartes, repli local si l'IA est indisponible).
+- [x] Le rendu est correct à 390 px de large (mobile), sans débordement horizontal.
+- [x] Le mode sombre du navigateur reste lisible (thème clair forcé, `color-scheme: light`).
+- [x] Le bouton d'export `.ics` est actif et le texte de partage s'affiche.
+- [x] Manifest, icônes, service worker et installation sont valides (`0` erreur d'installabilité Chrome).
+- [x] Une capture mobile est ajoutée à la preuve de fin (`captures-mobile/demo-publique-mobile-390.png`).
 
 ## Après vérification
 
-- [ ] Ajouter le lien de démo dans `README.md`.
+- [x] Ajouter le lien de démo dans `README.md`.
 - [ ] Ajouter le lien de démo et la vidéo dans la page Devpost (issue #6).
 - [ ] Coller l'URL et la capture mobile dans l'issue #5, puis la fermer.
 
