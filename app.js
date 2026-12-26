@@ -429,14 +429,54 @@ function buildICS(events) {
   return lines.map(foldLine).join("\r\n") + "\r\n";
 }
 
+/* ---------- Persistance locale des événements confirmés (issues #38 / #41)
+   Les événements confirmés sont conservés dans localStorage pour être
+   consultés hors ligne (le service worker garde la coquille de l'app).
+   Le stockage est injecté pour rester testable sans navigateur ; toute
+   erreur (JSON abîmé, quota, mode privé) retombe sur une liste vide. */
+const STORAGE_KEY = "classsignal.confirmed.v1";
+
+function loadConfirmed(storage) {
+  try {
+    const raw = storage && storage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const data = JSON.parse(raw);
+    if (!Array.isArray(data)) return [];
+    return data.filter(ev => ev && typeof ev === "object"
+      && typeof ev.id === "string"
+      && typeof ev.title === "string"
+      && typeof ev.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(ev.date)
+      && typeof ev.source_sentence === "string");
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveConfirmed(storage, events) {
+  try {
+    if (!storage) return false;
+    storage.setItem(STORAGE_KEY, JSON.stringify(events));
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
 /* ---------- UI ---------- */
 if (typeof document !== "undefined") {
   const $ = s => document.querySelector(s);
-  let pending = [], confirmed = [];
+  const storage = (() => { try { return window.localStorage; } catch (_) { return null; } })();
+  let pending = [], confirmed = loadConfirmed(storage);
   let editingId = null; // carte dont le formulaire « Corriger » est ouvert
   let appShareTimer = null;
 
+  function updateOnlineStatus() {
+    const note = $("#offline-note");
+    if (note) note.hidden = navigator.onLine !== false;
+  }
+
   function render() {
+    saveConfirmed(storage, confirmed);
     $("#pending-section").hidden = pending.length === 0;
     $("#pending-count").textContent = pending.length;
     $("#cards").innerHTML = renderPendingCards(pending, confirmed, new Date(), editingId);
@@ -516,6 +556,13 @@ if (typeof document !== "undefined") {
       appShareTimer = setTimeout(() => { btn.textContent = "Copy share text"; }, 2200);
     });
     render();
+    updateOnlineStatus();
+    window.addEventListener("online", updateOnlineStatus);
+    window.addEventListener("offline", updateOnlineStatus);
+    // Service worker : coquille de l'app en cache pour une ouverture hors ligne.
+    if ("serviceWorker" in navigator) {
+      try { navigator.serviceWorker.register("./sw.js").catch(() => {}); } catch (_) {}
+    }
     if (new URLSearchParams(location.search).has("demo")) {
       $("#input").value = DEMO_MESSAGES; analyze();
     }
@@ -524,5 +571,6 @@ if (typeof document !== "undefined") {
 
 if (typeof module !== "undefined") {
   module.exports = { DEMO_MESSAGES, parseMessages, extractEvents, verifyEvent, buildICS, buildShareText, fmtDate, resolveDate,
-    escHtml, renderPendingCards, renderCalendar, validateAiEvent, extractEventsAI };
+    escHtml, renderPendingCards, renderCalendar, validateAiEvent, extractEventsAI,
+    STORAGE_KEY, loadConfirmed, saveConfirmed };
 }
