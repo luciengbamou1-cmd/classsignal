@@ -17,6 +17,10 @@ python3 -m http.server 8765
 
 Déployable tel quel sur GitHub Pages / Cloudflare Pages (fichiers statiques).
 
+**Démo publique** : https://sudomarc.github.io/classsignal/index.html?demo=1
+(dernier état fusionné déployé en attendant le redéploiement du dépôt amont :
+https://luciengbamou1-cmd.github.io/classsignal/index.html?demo=1 )
+
 ## Comment ça marche
 
 1. Coller un bloc de messages WhatsApp (ou « Charger la démo » : 6 messages fictifs).
