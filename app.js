@@ -332,16 +332,51 @@ function renderPendingCards(pending, confirmed, today = new Date(), editingId = 
   }).join("");
 }
 
-function renderCalendar(confirmed) {
-  const byDay = {};
-  [...confirmed].sort((a,b) => (a.date + (a.time||"")).localeCompare(b.date + (b.time||"")))
-    .forEach(ev => (byDay[ev.date] ||= []).push(ev));
-  return Object.keys(byDay).length
-    ? Object.entries(byDay).map(([day, evs]) => `
-        <div class="day"><h4>${escHtml(fmtDate(day))}</h4>
-        ${evs.map(ev => `<p class="cal-ev">${ev.time ? escHtml(ev.time) : "All day"} — ${ev.type === "cancellation" ? "Cancelled: " : ""}${escHtml(ev.title)}${ev.place ? " · " + escHtml(ev.place) : ""}</p>`).join("")}
-        </div>`).join("")
-    : '<p class="empty">No confirmed events yet.</p>';
+/* ---------- Liste des prochains événements confirmés (issue #39) ----------
+   Sépare les événements à venir (date >= aujourd'hui, tri croissant) des
+   événements passés (distingués, tri décroissant) sans modifier la liste. */
+function splitConfirmedEvents(events, today = new Date()) {
+  const todayIso = iso(today);
+  const key = ev => ev.date + (ev.time || "");
+  const sorted = [...(events || [])].sort((a, b) => key(a).localeCompare(key(b)));
+  return {
+    upcoming: sorted.filter(ev => ev.date >= todayIso),
+    past: sorted.filter(ev => ev.date < todayIso).reverse(),
+  };
+}
+
+function removeConfirmedEvent(events, id) {
+  return (events || []).filter(ev => ev.id !== id);
+}
+
+function renderCalendarEvent(ev) {
+  const line = `${escHtml(fmtDate(ev.date))} · ${ev.time ? escHtml(ev.time) : "All day"} — ${ev.type === "cancellation" ? "Cancelled: " : ""}${escHtml(ev.title)}${ev.place ? " · " + escHtml(ev.place) : ""}`;
+  const author = ev.author ? escHtml(ev.author) : "Unknown";
+  return `<article class="cal-ev" data-id="${escHtml(ev.id)}">
+      <p class="cal-ev-line">${line}</p>
+      <details class="cal-source">
+        <summary>Source${ev.author ? ` — ${escHtml(ev.author)}` : ""}</summary>
+        <blockquote>“${escHtml(ev.source_sentence)}”<cite>— ${author}</cite></blockquote>
+        ${ev.correction ? `<blockquote class="correction-src">“${escHtml(ev.correction.source_sentence)}”<cite>— ${escHtml(ev.correction.author || "Unknown")}</cite></blockquote>` : ""}
+      </details>
+      <button class="btn btn-ghost btn-danger cal-delete" type="button" data-action="delete" aria-label="Delete ${escHtml(ev.title)}">Delete</button>
+    </article>`;
+}
+
+function renderCalendar(confirmed, today = new Date()) {
+  if (!Array.isArray(confirmed) || confirmed.length === 0) {
+    return '<p class="empty">No confirmed events yet.</p>';
+  }
+  const { upcoming, past } = splitConfirmedEvents(confirmed, today);
+  const list = evs => evs.map(renderCalendarEvent).join("");
+  return `<section class="cal-section" data-section="upcoming">
+      <h3>Upcoming</h3>
+      ${upcoming.length ? list(upcoming) : '<p class="empty">No upcoming events.</p>'}
+    </section>${past.length ? `
+    <section class="cal-section cal-past" data-section="past">
+      <h3>Past</h3>
+      ${list(past)}
+    </section>` : ""}`;
 }
 
 /* ---------- Texte de partage pour le groupe de classe (issue #40) ----------
@@ -529,6 +564,12 @@ if (typeof document !== "undefined") {
       a.href = URL.createObjectURL(blob); a.download = "classsignal.ics"; a.click();
       URL.revokeObjectURL(a.href);
     });
+    $("#calendar").addEventListener("click", e => {
+      const btn = e.target.closest('button[data-action="delete"]'); if (!btn) return;
+      const item = btn.closest(".cal-ev"); if (!item) return;
+      confirmed = removeConfirmedEvent(confirmed, item.dataset.id);
+      render();
+    });
     $("#share-btn").addEventListener("click", async () => {
       const text = buildShareText(confirmed);
       if (!text) return;
@@ -571,6 +612,6 @@ if (typeof document !== "undefined") {
 
 if (typeof module !== "undefined") {
   module.exports = { DEMO_MESSAGES, parseMessages, extractEvents, verifyEvent, buildICS, buildShareText, fmtDate, resolveDate,
-    escHtml, renderPendingCards, renderCalendar, validateAiEvent, extractEventsAI,
+    escHtml, renderPendingCards, splitConfirmedEvents, removeConfirmedEvent, renderCalendar, validateAiEvent, extractEventsAI,
     STORAGE_KEY, loadConfirmed, saveConfirmed };
 }
