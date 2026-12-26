@@ -44,6 +44,10 @@ Déployable tel quel sur GitHub Pages / Cloudflare Pages (fichiers statiques).
    prêt à coller dans le groupe de classe (quoi, quand, où, phrase source).
 6. Les événements confirmés sont conservés dans le navigateur (`localStorage`,
    clé `classsignal.confirmed.v1`) : ils restent visibles après rechargement.
+7. Liste des événements confirmés : **Upcoming** trié par date/heure, section
+   **Past** distincte, phrase source accessible dans un panneau « Source »
+   (avec la correction éventuelle), bouton **Delete** par événement et états
+   vides honnêtes (« No confirmed events yet. » / « No upcoming events. »).
 
 ## Installer sur l'écran d'accueil et consulter hors ligne
 

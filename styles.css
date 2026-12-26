@@ -385,6 +385,19 @@ blockquote cite {
   letter-spacing: 0.01em;
 }
 
+.cal-section + .cal-section {
+  margin-top: 18px;
+}
+
+.cal-section > h3 {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .cal-ev {
   margin: 7px 0 0;
   padding: 12px;
@@ -395,12 +408,39 @@ blockquote cite {
   overflow-wrap: anywhere;
 }
 
+.cal-ev-line {
+  margin: 0;
+}
+
+.cal-past .cal-ev {
+  background: var(--surface-muted);
+  color: var(--muted);
+}
+
 .cal-ev > strong {
   font-weight: 700;
 }
 
 .cal-ev blockquote {
   margin-top: 9px;
+}
+
+.cal-source {
+  margin-top: 9px;
+  font-size: 13px;
+}
+
+.cal-source summary {
+  cursor: pointer;
+  color: var(--forest);
+  font-weight: 650;
+}
+
+.cal-delete {
+  margin-top: 9px;
+  min-height: 36px;
+  padding: 7px 11px;
+  font-size: 13px;
 }
 
 .cal-ev .btn {
